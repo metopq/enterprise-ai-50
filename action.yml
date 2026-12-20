@@ -1,0 +1,19 @@
+name: "Enterprise AI 50 Toolkit"
+description: "50 zero-dependency Python utilities for HF governance, token FinOps, RAG hygiene, MCP security, and compliance."
+author: "Rashid (metopq)"
+branding:
+  icon: "layers"
+  color: "indigo"
+inputs:
+  command:
+    description: "CLI arguments passed to python3 -m tools.cli."
+    required: false
+    default: "--help"
+runs:
+  using: "composite"
+  steps:
+    - name: Run enterprise-ai-50 CLI
+      shell: bash
+      env:
+        PYTHONPATH: "${{ github.action_path }}"
+      run: python3 -m tools.cli ${{ inputs.command }}
